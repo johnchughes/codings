@@ -15,7 +15,8 @@ interface ICodingsState {
 };
 
 const INITIAL_INDEX = 0;
-const INITIAL_LENGTH = 25;
+const INITIAL_LENGTH = 1;
+const MAX_WORD_LENGTH = 4;
 
 function App() {
 
@@ -23,7 +24,7 @@ function App() {
     phraseLength: INITIAL_LENGTH,
     attempt: "",
     index: INITIAL_INDEX,
-    words: CreatePhrase(INITIAL_LENGTH).map((x:string, idx:number) => { return {value: x, attempt: '', currentIndex: INITIAL_INDEX, wordIndex: idx};}),
+    words: CreatePhrase(INITIAL_LENGTH, MAX_WORD_LENGTH).map((x:string, idx:number) => { return {value: x, attempt: '', currentIndex: INITIAL_INDEX, wordIndex: idx};}),
     state: "IDLE",
     start: 0,
     end: 0
@@ -66,7 +67,7 @@ function App() {
           phraseLength: INITIAL_LENGTH,
           attempt: "",
           index: INITIAL_INDEX,
-          words: CreatePhrase(INITIAL_LENGTH).map((x:string, idx:number) => { return {value: x, attempt: '', currentIndex: INITIAL_INDEX, wordIndex: idx};}),
+          words: CreatePhrase(INITIAL_LENGTH, MAX_WORD_LENGTH).map((x:string, idx:number) => { return {value: x, attempt: '', currentIndex: INITIAL_INDEX, wordIndex: idx};}),
           state:"IDLE",
           start: 0,
           end: 0

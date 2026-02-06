@@ -91,14 +91,16 @@ const words = [
 ];
 
 
-export const CreatePhrase = (length:number = 25) : string[] => {
+export const CreatePhrase = (length:number = 25, maxWordLength:number | null = null) : string[] => {
     
-    const dictionaryLength = words.length;
     let arr : string[] = [];
     
+    const usableDictionary = maxWordLength ? words.filter(x => x.length <= maxWordLength) : words;
+    const dictionaryLength = usableDictionary.length;
+
     for(let i : number = 0; i < length; i++) {
         const idx = Math.floor(Math.random() * dictionaryLength);
-        arr.push(words[idx]);
+        arr.push(usableDictionary[idx]);
     }
 
     return arr;
