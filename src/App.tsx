@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react'
+import { useState } from 'react'
 import './App.css'
 import { CreatePhrase } from './lib/PhraseGen.ts';
 import { Word,type IWord } from './components/Word.tsx';
@@ -10,6 +10,8 @@ interface ICodingsState {
   index: number,
   words: IWord[],
   state: "IDLE" | "ACTIVE" | "FINISHED",
+  start: number,
+  end: number
 };
 
 const INITIAL_INDEX = 0;
@@ -22,7 +24,9 @@ function App() {
     attempt: "",
     index: INITIAL_INDEX,
     words: CreatePhrase(INITIAL_LENGTH).map((x:string, idx:number) => { return {value: x, attempt: '', currentIndex: INITIAL_INDEX, wordIndex: idx};}),
-    state: "IDLE"
+    state: "IDLE",
+    start: 0,
+    end: 0
   });
 
   
@@ -40,9 +44,9 @@ function App() {
     }
 
     const nextValue = evt.currentTarget.value;
-
     setCfg(curr => { 
-      return {...curr, attempt: nextValue, state: "ACTIVE" }
+      curr.start == 0 ? Date.now() : curr.start;
+      return {...curr, attempt: nextValue, state: "ACTIVE", start: Date.now() }
     });
   }
 
@@ -63,7 +67,9 @@ function App() {
           attempt: "",
           index: INITIAL_INDEX,
           words: CreatePhrase(INITIAL_LENGTH).map((x:string, idx:number) => { return {value: x, attempt: '', currentIndex: INITIAL_INDEX, wordIndex: idx};}),
-          state:"IDLE"
+          state:"IDLE",
+          start: 0,
+          end: 0
         };
         setCfg(next);
     }
@@ -79,7 +85,7 @@ function App() {
     setCfg(curr => {
 
       const _nextIndex = curr.index + 1;
-      
+    
       const _cfgState = curr.index === curr.words.length -1 ? "FINISHED" : "ACTIVE";
 
       const _words = cfg.words.map((word:IWord, wordIndex: number) => {
@@ -94,10 +100,12 @@ function App() {
         index: _nextIndex,
         words: _words,
         attempt: "",
-        state:_cfgState
+        state:_cfgState,
+        end: _cfgState === "FINISHED" ? Date.now() : 0
       };
     });
   }
+
 
   return (
     <>
